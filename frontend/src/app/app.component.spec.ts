@@ -42,6 +42,6 @@ describe('AppComponent', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.logo span')?.textContent).toContain('Autos2');
+    expect(compiled.querySelector('.logo span')?.textContent).toContain('Auto Components');
   });
 });

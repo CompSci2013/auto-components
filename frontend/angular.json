@@ -112,6 +112,37 @@
           }
         }
       }
+    },
+    "auto-components": {
+      "projectType": "library",
+      "root": "projects/auto-components",
+      "sourceRoot": "projects/auto-components/src",
+      "prefix": "ac",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "project": "projects/auto-components/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "tsConfig": "projects/auto-components/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "projects/auto-components/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/auto-components/src/test.ts",
+            "tsConfig": "projects/auto-components/tsconfig.spec.json",
+            "karmaConfig": "projects/auto-components/karma.conf.js"
+          }
+        }
+      }
     }
   }
 }

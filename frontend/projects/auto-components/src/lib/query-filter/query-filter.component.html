@@ -1,0 +1,189 @@
+<nz-card
+  [nzTitle]="config.showTitle !== false ? (config.title || 'Filters') : undefined"
+  class="ac-query-filter">
+  <form nz-form>
+    <nz-row [nzGutter]="config.gutter || 16">
+      <!-- Loop through all fields -->
+      <nz-col
+        *ngFor="let field of config.fields"
+        [nzSpan]="field.span || 8">
+
+        <nz-form-item>
+          <nz-form-label [nzRequired]="field.required || false">
+            {{ field.label }}
+          </nz-form-label>
+
+          <nz-form-control [nzValidateStatus]="hasValidationError(field) ? 'error' : ''">
+            <!-- TEXT input -->
+            <input
+              *ngIf="field.type === FilterFieldType.TEXT"
+              nz-input
+              [placeholder]="field.placeholder || ''"
+              [disabled]="isFieldDisabled(field)"
+              [(ngModel)]="internalFilters[field.key]"
+              [ngModelOptions]="{standalone: true}"
+              (ngModelChange)="onFieldChange(field, $event)">
+
+            <!-- NUMBER input -->
+            <nz-input-number
+              *ngIf="field.type === FilterFieldType.NUMBER"
+              [nzPlaceHolder]="field.placeholder || ''"
+              [nzDisabled]="isFieldDisabled(field)"
+              [(ngModel)]="internalFilters[field.key]"
+              [ngModelOptions]="{standalone: true}"
+              (ngModelChange)="onFieldChange(field, $event)"
+              style="width: 100%;">
+            </nz-input-number>
+
+            <!-- SELECT dropdown -->
+            <nz-select
+              *ngIf="field.type === FilterFieldType.SELECT"
+              nzShowSearch
+              nzAllowClear
+              [nzPlaceHolder]="field.placeholder || 'Select...'"
+              [nzDisabled]="isFieldDisabled(field)"
+              [(ngModel)]="internalFilters[field.key]"
+              [ngModelOptions]="{standalone: true}"
+              (ngModelChange)="onFieldChange(field, $event)"
+              style="width: 100%;">
+              <nz-option
+                *ngFor="let option of getFieldOptions(field)"
+                [nzValue]="getOptionValue(field, option)"
+                [nzLabel]="getOptionLabel(field, option)">
+              </nz-option>
+            </nz-select>
+
+            <!-- MULTI_SELECT dropdown -->
+            <nz-select
+              *ngIf="field.type === FilterFieldType.MULTI_SELECT"
+              nzMode="multiple"
+              nzShowSearch
+              nzAllowClear
+              [nzPlaceHolder]="field.placeholder || 'Select...'"
+              [nzDisabled]="isFieldDisabled(field)"
+              [(ngModel)]="internalFilters[field.key]"
+              [ngModelOptions]="{standalone: true}"
+              (ngModelChange)="onFieldChange(field, $event)"
+              style="width: 100%;">
+              <nz-option
+                *ngFor="let option of getFieldOptions(field)"
+                [nzValue]="getOptionValue(field, option)"
+                [nzLabel]="getOptionLabel(field, option)">
+              </nz-option>
+            </nz-select>
+
+            <!-- DATE picker -->
+            <nz-date-picker
+              *ngIf="field.type === FilterFieldType.DATE"
+              [nzPlaceHolder]="field.placeholder || 'Select date'"
+              [nzDisabled]="isFieldDisabled(field)"
+              [(ngModel)]="internalFilters[field.key]"
+              [ngModelOptions]="{standalone: true}"
+              (ngModelChange)="onFieldChange(field, $event)"
+              style="width: 100%;">
+            </nz-date-picker>
+
+            <!-- DATE_RANGE picker -->
+            <nz-range-picker
+              *ngIf="field.type === FilterFieldType.DATE_RANGE"
+              [nzPlaceHolder]="[field.rangeFromLabel || 'Start date', field.rangeToLabel || 'End date']"
+              [nzDisabled]="isFieldDisabled(field)"
+              [(ngModel)]="internalFilters[field.key]"
+              [ngModelOptions]="{standalone: true}"
+              (ngModelChange)="onFieldChange(field, $event)"
+              style="width: 100%;">
+            </nz-range-picker>
+
+            <!-- NUMBER_RANGE (dual number inputs) -->
+            <div *ngIf="field.type === FilterFieldType.NUMBER_RANGE" style="display: flex; gap: 8px; align-items: center;">
+              <nz-input-number
+                [nzPlaceHolder]="field.rangeFromLabel || 'From'"
+                [nzDisabled]="isFieldDisabled(field)"
+                [(ngModel)]="internalFilters[field.rangeFromKey!]"
+                [ngModelOptions]="{standalone: true}"
+                (ngModelChange)="onNumberRangeChange(field, 'from', $event)"
+                style="flex: 1;">
+              </nz-input-number>
+
+              <span style="color: rgba(0,0,0,0.45);">to</span>
+
+              <nz-input-number
+                [nzPlaceHolder]="field.rangeToLabel || 'To'"
+                [nzDisabled]="isFieldDisabled(field)"
+                [(ngModel)]="internalFilters[field.rangeToKey!]"
+                [ngModelOptions]="{standalone: true}"
+                (ngModelChange)="onNumberRangeChange(field, 'to', $event)"
+                style="flex: 1;">
+              </nz-input-number>
+            </div>
+
+            <!-- CHECKBOX -->
+            <label
+              *ngIf="field.type === FilterFieldType.CHECKBOX"
+              nz-checkbox
+              [nzDisabled]="isFieldDisabled(field)"
+              [(ngModel)]="internalFilters[field.key]"
+              [ngModelOptions]="{standalone: true}"
+              (ngModelChange)="onFieldChange(field, $event)">
+              {{ field.placeholder || field.label }}
+            </label>
+
+            <!-- RADIO button group -->
+            <nz-radio-group
+              *ngIf="field.type === FilterFieldType.RADIO"
+              [nzDisabled]="isFieldDisabled(field)"
+              [(ngModel)]="internalFilters[field.key]"
+              [ngModelOptions]="{standalone: true}"
+              (ngModelChange)="onFieldChange(field, $event)">
+              <label
+                *ngFor="let option of getFieldOptions(field)"
+                nz-radio
+                [nzValue]="getOptionValue(field, option)">
+                {{ getOptionLabel(field, option) }}
+              </label>
+            </nz-radio-group>
+
+            <!-- Validation error message -->
+            <div
+              *ngIf="hasValidationError(field)"
+              class="validation-error">
+              <i nz-icon nzType="warning" nzTheme="fill"></i>
+              {{ getValidationError(field) }}
+            </div>
+          </nz-form-control>
+        </nz-form-item>
+      </nz-col>
+
+      <!-- Clear button column -->
+      <nz-col [nzSpan]="8" *ngIf="config.showClearButton !== false">
+        <nz-form-item>
+          <nz-form-label>&nbsp;</nz-form-label>
+          <nz-form-control>
+            <button
+              nz-button
+              (click)="onClear()"
+              type="button">
+              {{ config.clearButtonText || 'Clear Filters' }}
+            </button>
+          </nz-form-control>
+        </nz-form-item>
+      </nz-col>
+
+      <!-- Apply button column (only if autoApply is false) -->
+      <nz-col [nzSpan]="8" *ngIf="config.showApplyButton && config.autoApply === false">
+        <nz-form-item>
+          <nz-form-label>&nbsp;</nz-form-label>
+          <nz-form-control>
+            <button
+              nz-button
+              nzType="primary"
+              (click)="onApply()"
+              type="button">
+              {{ config.applyButtonText || 'Apply' }}
+            </button>
+          </nz-form-control>
+        </nz-form-item>
+      </nz-col>
+    </nz-row>
+  </form>
+</nz-card>

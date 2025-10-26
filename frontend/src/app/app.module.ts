@@ -9,6 +9,9 @@ import { AppComponent } from './app.component';
 import { ErrorInterceptor } from './core/interceptors/error.interceptor';
 import { LoadingInterceptor } from './core/interceptors/loading.interceptor';
 
+// Auto Components Library
+import { AutoComponentsModule } from 'auto-components';
+
 import { NZ_I18N, en_US } from 'ng-zorro-antd/i18n';
 import { NzLayoutModule } from 'ng-zorro-antd/layout';
 import { NzMenuModule } from 'ng-zorro-antd/menu';
@@ -38,6 +41,7 @@ import { DiscoverComponent } from './pages/discover/discover.component';
     HttpClientModule,
     FormsModule,
     AppRoutingModule,
+    AutoComponentsModule,
     NzLayoutModule,
     NzMenuModule,
     NzButtonModule,

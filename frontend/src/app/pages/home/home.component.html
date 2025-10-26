@@ -1,6 +1,6 @@
 <div class="home-container">
   <div class="hero-section">
-    <h1>Welcome to Autos2</h1>
+    <h1>Welcome to Auto Components</h1>
     <p>Explore our comprehensive vehicle database powered by Elasticsearch</p>
   </div>
 
@@ -48,7 +48,7 @@
   <div class="info-section">
     <nz-card nzTitle="About This Application">
       <p>
-        Autos2 is a modern vehicle database application built with Angular 14 and powered by
+        Auto Components is a reusable Angular component library built with Angular 14 and powered by
         Elasticsearch. It provides a fast and intuitive interface for exploring vehicle data,
         with powerful search and filtering capabilities.
       </p>
@@ -56,6 +56,29 @@
         This application demonstrates best practices in modern web development, including
         component-based architecture, reactive programming, and containerized deployment.
       </p>
+    </nz-card>
+  </div>
+
+  <div class="demo-section" style="margin-top: 24px;">
+    <nz-card nzTitle="Component Demo">
+      <p style="margin-bottom: 16px;">
+        Below is a live demo of the <strong>QueryFilterComponent</strong> - a model-driven filter control
+        that supports 9 different field types. Try interacting with the filters and check the console
+        to see the emitted values.
+      </p>
+
+      <ac-query-filter
+        [config]="demoFilterConfig"
+        [filters]="demoFilters"
+        [fieldOptions]="demoFieldOptions"
+        (filtersChange)="onDemoFiltersChange($event)"
+        (clearFilters)="onDemoClearFilters()">
+      </ac-query-filter>
+
+      <div style="margin-top: 16px;">
+        <h4>Current Filter Values:</h4>
+        <pre style="background: #f5f5f5; padding: 12px; border-radius: 4px;">{{ demoFilters | json }}</pre>
+      </div>
     </nz-card>
   </div>
 </div>
