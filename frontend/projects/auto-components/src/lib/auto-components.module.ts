@@ -18,6 +18,7 @@ import { NzEmptyModule } from 'ng-zorro-antd/empty';
 
 import { QueryFilterComponent } from './query-filter/query-filter.component';
 import { PickerComponent } from './picker/picker.component';
+import { DataTableComponent } from './data-table/data-table.component';
 
 /**
  * AutoComponentsModule - Root module for AutoComponents library
@@ -51,7 +52,8 @@ import { PickerComponent } from './picker/picker.component';
 @NgModule({
   declarations: [
     QueryFilterComponent,
-    PickerComponent
+    PickerComponent,
+    DataTableComponent
   ],
   imports: [
     CommonModule,
