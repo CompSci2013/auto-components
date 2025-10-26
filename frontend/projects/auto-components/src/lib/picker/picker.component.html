@@ -1,0 +1,113 @@
+<nz-card
+  [nzTitle]="config.showTitle !== false ? (config.title || 'Select Items') : undefined"
+  [ngClass]="config.customClass"
+  class="ac-picker">
+
+  <!-- Search Input -->
+  <div *ngIf="config.showSearch !== false" class="picker-search">
+    <nz-input-group [nzPrefix]="searchIcon">
+      <input
+        nz-input
+        type="text"
+        [placeholder]="config.searchPlaceholder || 'Search...'"
+        (input)="onSearchInput($any($event.target).value)"
+        [(ngModel)]="searchQuery"
+      />
+    </nz-input-group>
+    <ng-template #searchIcon>
+      <i nz-icon nzType="search"></i>
+    </ng-template>
+  </div>
+
+  <!-- Action Buttons (for MULTIPLE and HIERARCHICAL modes) -->
+  <div
+    *ngIf="config.showSelectAllButtons !== false && config.selectionMode !== PickerSelectionMode.SINGLE"
+    class="picker-actions">
+    <button nz-button nzSize="small" nzType="default" (click)="selectAll()">
+      <i nz-icon nzType="check-square"></i>
+      Select All
+    </button>
+    <button nz-button nzSize="small" nzType="default" (click)="clearAll()">
+      <i nz-icon nzType="border"></i>
+      Clear All
+    </button>
+    <button nz-button nzSize="small" nzType="default" (click)="expandAll()">
+      <i nz-icon nzType="plus-square"></i>
+      Expand All
+    </button>
+    <button nz-button nzSize="small" nzType="default" (click)="collapseAll()">
+      <i nz-icon nzType="minus-square"></i>
+      Collapse All
+    </button>
+  </div>
+
+  <!-- Selected Count -->
+  <div
+    *ngIf="config.showSelectedCount !== false && config.selectionMode !== PickerSelectionMode.SINGLE"
+    class="picker-selected-count">
+    <span>{{ getSelectedCount() }} item(s) selected</span>
+  </div>
+
+  <!-- Tree List -->
+  <div class="picker-list" [style.max-height]="config.maxHeight || '400px'">
+    <div
+      *ngFor="let node of visibleNodes; trackBy: trackByValue"
+      class="picker-node"
+      [class.picker-node-disabled]="node.option.disabled"
+      [class.picker-node-selected]="node.selected"
+      [style.padding-left.px]="node.level * 20">
+
+      <!-- Expand/Collapse Icon -->
+      <span class="picker-expand-icon">
+        <i
+          *ngIf="node.children && node.children.length > 0"
+          nz-icon
+          [nzType]="node.expanded ? 'caret-down' : 'caret-right'"
+          (click)="toggleExpand(node)">
+        </i>
+        <span *ngIf="!node.children || node.children.length === 0" class="picker-spacer"></span>
+      </span>
+
+      <!-- Selection Control -->
+      <span class="picker-selection-control">
+        <!-- Checkbox for MULTIPLE and HIERARCHICAL modes -->
+        <label
+          *ngIf="config.selectionMode === PickerSelectionMode.MULTIPLE || config.selectionMode === PickerSelectionMode.HIERARCHICAL"
+          nz-checkbox
+          [nzDisabled]="node.option.disabled"
+          [ngModel]="node.selected"
+          [nzIndeterminate]="node.indeterminate"
+          (ngModelChange)="toggleSelection(node)">
+        </label>
+
+        <!-- Radio for SINGLE mode -->
+        <label
+          *ngIf="config.selectionMode === PickerSelectionMode.SINGLE"
+          nz-radio
+          [nzDisabled]="node.option.disabled"
+          [ngModel]="node.selected"
+          (ngModelChange)="toggleSelection(node)">
+        </label>
+      </span>
+
+      <!-- Label -->
+      <span
+        class="picker-label"
+        [class.picker-label-clickable]="!node.option.disabled"
+        (click)="!node.option.disabled && toggleSelection(node)">
+        <span
+          *ngIf="config.highlightMatches !== false && searchQuery"
+          [innerHTML]="getHighlightedLabel(node)">
+        </span>
+        <span *ngIf="!config.highlightMatches || !searchQuery">
+          {{ getNodeLabel(node) }}
+        </span>
+      </span>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="visibleNodes.length === 0" class="picker-empty">
+      <nz-empty nzNotFoundContent="No items found"></nz-empty>
+    </div>
+  </div>
+</nz-card>

@@ -19,9 +19,9 @@ export * from './lib/services/user-preferences.service';
 export * from './lib/query-filter/query-filter.component';
 export * from './lib/query-filter/models';
 
-// export * from './lib/picker/picker.component';
-// export * from './lib/picker/picker.module';
-// export * from './lib/picker/models/picker-config.model';
+// Picker - Hierarchical multi-select picker
+export * from './lib/picker/picker.component';
+export * from './lib/picker/models';
 
 // export * from './lib/data-table/data-table.component';
 // export * from './lib/data-table/data-table.module';

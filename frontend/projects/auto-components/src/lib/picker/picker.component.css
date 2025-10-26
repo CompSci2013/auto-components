@@ -1,0 +1,143 @@
+/* Container */
+.ac-picker {
+  width: 100%;
+}
+
+/* Search Section */
+.picker-search {
+  margin-bottom: 12px;
+}
+
+/* Action Buttons */
+.picker-actions {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+/* Selected Count */
+.picker-selected-count {
+  font-size: 12px;
+  color: #8c8c8c;
+  margin-bottom: 12px;
+}
+
+/* Tree List Container */
+.picker-list {
+  overflow-y: auto;
+  overflow-x: hidden;
+  border: 1px solid #d9d9d9;
+  border-radius: 2px;
+  background: #fff;
+}
+
+/* Tree Node */
+.picker-node {
+  display: flex;
+  align-items: center;
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  min-height: 32px;
+}
+
+.picker-node:hover {
+  background-color: #f5f5f5;
+}
+
+.picker-node-selected {
+  background-color: #e6f7ff;
+}
+
+.picker-node-selected:hover {
+  background-color: #bae7ff;
+}
+
+.picker-node-disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.picker-node-disabled:hover {
+  background-color: transparent;
+}
+
+/* Expand/Collapse Icon */
+.picker-expand-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin-right: 4px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.picker-expand-icon i {
+  font-size: 12px;
+  transition: transform 0.3s;
+}
+
+.picker-spacer {
+  display: inline-block;
+  width: 12px;
+}
+
+/* Selection Control */
+.picker-selection-control {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 8px;
+  flex-shrink: 0;
+}
+
+.picker-selection-control label {
+  margin-bottom: 0;
+}
+
+/* Label */
+.picker-label {
+  flex: 1;
+  user-select: none;
+  line-height: 20px;
+}
+
+.picker-label-clickable {
+  cursor: pointer;
+}
+
+.picker-node-disabled .picker-label {
+  cursor: not-allowed;
+}
+
+/* Search Highlighting */
+.picker-label mark {
+  background-color: #fff566;
+  padding: 0 2px;
+  border-radius: 2px;
+}
+
+/* Empty State */
+.picker-empty {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+/* Scrollbar Styling (optional - for webkit browsers) */
+.picker-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.picker-list::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.picker-list::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+.picker-list::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}

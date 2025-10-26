@@ -14,8 +14,10 @@ import { NzCheckboxModule } from 'ng-zorro-antd/checkbox';
 import { NzRadioModule } from 'ng-zorro-antd/radio';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzIconModule } from 'ng-zorro-antd/icon';
+import { NzEmptyModule } from 'ng-zorro-antd/empty';
 
 import { QueryFilterComponent } from './query-filter/query-filter.component';
+import { PickerComponent } from './picker/picker.component';
 
 /**
  * AutoComponentsModule - Root module for AutoComponents library
@@ -37,9 +39,9 @@ import { QueryFilterComponent } from './query-filter/query-filter.component';
  *
  * Components available:
  * - ac-query-filter: Model-driven filter control (supports 9 field types)
+ * - ac-picker: Hierarchical multi-select picker (supports 3 selection modes)
  *
  * Components planned:
- * - ac-picker: Multi-select hierarchical picker
  * - ac-data-table: Advanced data table with sorting, filtering, column management
  * - ac-histogram: PlotlyJS histogram with click-to-filter
  *
@@ -48,7 +50,8 @@ import { QueryFilterComponent } from './query-filter/query-filter.component';
  */
 @NgModule({
   declarations: [
-    QueryFilterComponent
+    QueryFilterComponent,
+    PickerComponent
   ],
   imports: [
     CommonModule,
@@ -63,10 +66,12 @@ import { QueryFilterComponent } from './query-filter/query-filter.component';
     NzCheckboxModule,
     NzRadioModule,
     NzButtonModule,
-    NzIconModule
+    NzIconModule,
+    NzEmptyModule
   ],
   exports: [
-    QueryFilterComponent
+    QueryFilterComponent,
+    PickerComponent
   ]
 })
 export class AutoComponentsModule { }
