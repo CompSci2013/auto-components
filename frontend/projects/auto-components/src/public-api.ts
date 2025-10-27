@@ -23,11 +23,9 @@ export * from './lib/query-filter/models';
 export * from './lib/picker/picker.component';
 export * from './lib/picker/models';
 
-// export * from './lib/data-table/data-table.component';
-// export * from './lib/data-table/data-table.module';
-// export * from './lib/data-table/models/column-config.model';
-// export * from './lib/data-table/models/table-config.model';
-// export * from './lib/data-table/services/column-preferences.service';
+// DataTable - Advanced data table with sorting, filtering, column management
+export * from './lib/data-table/data-table.component';
+export * from './lib/data-table/models';
 
 // export * from './lib/histogram/histogram.component';
 // export * from './lib/histogram/histogram.module';

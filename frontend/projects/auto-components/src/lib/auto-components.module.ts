@@ -15,6 +15,10 @@ import { NzRadioModule } from 'ng-zorro-antd/radio';
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzEmptyModule } from 'ng-zorro-antd/empty';
+import { NzTableModule } from 'ng-zorro-antd/table';
+import { NzSpinModule } from 'ng-zorro-antd/spin';
+import { NzToolTipModule } from 'ng-zorro-antd/tooltip';
+import { NzDropDownModule } from 'ng-zorro-antd/dropdown';
 
 import { QueryFilterComponent } from './query-filter/query-filter.component';
 import { PickerComponent } from './picker/picker.component';
@@ -69,11 +73,16 @@ import { DataTableComponent } from './data-table/data-table.component';
     NzRadioModule,
     NzButtonModule,
     NzIconModule,
-    NzEmptyModule
+    NzEmptyModule,
+    NzTableModule,
+    NzSpinModule,
+    NzToolTipModule,
+    NzDropDownModule
   ],
   exports: [
     QueryFilterComponent,
-    PickerComponent
+    PickerComponent,
+    DataTableComponent
   ]
 })
 export class AutoComponentsModule { }

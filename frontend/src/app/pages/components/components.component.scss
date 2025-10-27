@@ -1,0 +1,37 @@
+.components-container {
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+
+  h1 {
+    margin-bottom: 8px;
+    color: rgba(0, 0, 0, 0.85);
+  }
+
+  .filter-card {
+    margin-bottom: 16px;
+  }
+
+  .results-card {
+    margin-top: 16px;
+  }
+
+  .info-card {
+    h4 {
+      margin-top: 0;
+      margin-bottom: 12px;
+      color: rgba(0, 0, 0, 0.85);
+      font-size: 16px;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 20px;
+
+      li {
+        margin-bottom: 8px;
+        color: rgba(0, 0, 0, 0.65);
+      }
+    }
+  }
+}

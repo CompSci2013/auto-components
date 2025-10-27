@@ -28,12 +28,14 @@ import { NzSpinModule } from 'ng-zorro-antd/spin';
 import { NzDropDownModule } from 'ng-zorro-antd/dropdown';
 import { HomeComponent } from './pages/home/home.component';
 import { DiscoverComponent } from './pages/discover/discover.component';
+import { ComponentsComponent } from './pages/components/components.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     HomeComponent,
-    DiscoverComponent
+    DiscoverComponent,
+    ComponentsComponent
   ],
   imports: [
     BrowserModule,

@@ -1,1 +1,317 @@
-<p>data-table works!</p>
+<div class="ac-data-table-container" [ngClass]="config.customClass">
+  <!-- Table Header (Title, Search, Actions) -->
+  <div class="table-header" *ngIf="config.showTitle || config.showSearch || config.showColumnManager || config.showExport">
+    <div class="header-left">
+      <h3 class="table-title" *ngIf="config.showTitle && config.title">{{ config.title }}</h3>
+    </div>
+
+    <div class="header-right">
+      <!-- Global Search -->
+      <nz-input-group
+        *ngIf="config.showSearch"
+        nzSearch
+        [nzAddOnAfter]="suffixIconButton"
+        class="search-input">
+        <input
+          type="text"
+          nz-input
+          [placeholder]="config.searchPlaceholder || 'Search...'"
+        />
+      </nz-input-group>
+      <ng-template #suffixIconButton>
+        <button nz-button nzType="primary" nzSearch>
+          <i nz-icon nzType="search"></i>
+        </button>
+      </ng-template>
+
+      <!-- Column Manager -->
+      <button
+        *ngIf="config.showColumnManager"
+        nz-button
+        nzType="default"
+        nz-dropdown
+        [nzDropdownMenu]="columnManagerMenu"
+        [nzTrigger]="'click'"
+        nzPlacement="bottomRight"
+        nz-tooltip
+        nzTooltipTitle="Manage Columns">
+        <i nz-icon nzType="setting"></i>
+      </button>
+      <nz-dropdown-menu #columnManagerMenu="nzDropdownMenu">
+        <div class="column-manager-dropdown" nz-menu (click)="$event.stopPropagation()">
+          <div class="column-manager-header">
+            <h4>Manage Columns</h4>
+            <div class="column-manager-actions">
+              <button nz-button nzSize="small" nzType="link" (click)="showAllColumns()">Show All</button>
+              <button nz-button nzSize="small" nzType="link" (click)="hideAllColumns()">Hide All</button>
+              <button nz-button nzSize="small" nzType="link" (click)="resetColumns()">Reset</button>
+            </div>
+          </div>
+          <div class="column-list">
+            <div
+              *ngFor="let column of columns; let i = index; trackBy: trackByColumn"
+              class="column-item">
+              <label
+                nz-checkbox
+                [ngModel]="column.visible !== false"
+                [nzDisabled]="column.hideable === false"
+                (ngModelChange)="toggleColumnVisibility(column)">
+                {{ column.title }}
+              </label>
+              <div class="column-item-actions">
+                <button
+                  nz-button
+                  nzSize="small"
+                  nzType="text"
+                  [disabled]="i === 0"
+                  (click)="moveColumn(i, i - 1)"
+                  nz-tooltip
+                  nzTooltipTitle="Move Up">
+                  <i nz-icon nzType="up"></i>
+                </button>
+                <button
+                  nz-button
+                  nzSize="small"
+                  nzType="text"
+                  [disabled]="i === columns.length - 1"
+                  (click)="moveColumn(i, i + 1)"
+                  nz-tooltip
+                  nzTooltipTitle="Move Down">
+                  <i nz-icon nzType="down"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="column-manager-footer">
+            <span class="column-count">{{ getVisibleColumnCount() }} of {{ columns.length }} columns visible</span>
+          </div>
+        </div>
+      </nz-dropdown-menu>
+
+      <!-- Export Button -->
+      <button
+        *ngIf="config.showExport"
+        nz-button
+        nzType="default"
+        nz-tooltip
+        nzTooltipTitle="Export Data">
+        <i nz-icon nzType="download"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <nz-table
+    #basicTable
+    [nzData]="displayData"
+    [nzLoading]="isLoading"
+    [nzLoadingIndicator]="loadingTemplate"
+    [nzNoResult]="emptyTemplate"
+    [nzBordered]="config.bordered ?? true"
+    [nzSize]="getTableSize()"
+    [nzShowPagination]="config.pagination ?? true"
+    [nzFrontPagination]="false"
+    [nzPageSize]="currentPageSize"
+    [nzPageIndex]="currentPage"
+    [nzTotal]="getTotalRecords()"
+    [nzPageSizeOptions]="config.pageSizeOptions || [10, 20, 50, 100]"
+    [nzShowSizeChanger]="true"
+    [nzShowTotal]="totalTemplate"
+    (nzPageIndexChange)="onPageIndexChange($event)"
+    (nzPageSizeChange)="onPageSizeChange($event)"
+    [nzScroll]="getTableScroll()">
+
+    <!-- Table Header -->
+    <thead>
+      <tr>
+        <!-- Selection Column (Checkbox/Radio) -->
+        <th
+          *ngIf="config.selectionMode !== SelectionMode.NONE"
+          nzWidth="50px"
+          nzAlign="center">
+          <label
+            *ngIf="config.selectionMode === SelectionMode.MULTIPLE"
+            nz-checkbox
+            [(ngModel)]="selectAllChecked"
+            [nzIndeterminate]="isSomeSelected()"
+            (ngModelChange)="toggleSelectAll()">
+          </label>
+        </th>
+
+        <!-- Row Index Column -->
+        <th *ngIf="config.showRowIndex" nzWidth="60px" nzAlign="center">#</th>
+
+        <!-- Data Columns -->
+        <th
+          *ngFor="let column of visibleColumns; trackBy: trackByIndex"
+          [nzWidth]="getColumnWidth(column)"
+          [nzAlign]="getColumnAlign(column)"
+          [nzEllipsis]="column.ellipsis"
+          [nzLeft]="column.pinned === 'left'"
+          [nzRight]="column.pinned === 'right'"
+          [ngClass]="[column.headerClass || '', column.sortable !== false ? 'sortable-column' : '']"
+          (click)="onColumnHeaderClick(column, $event)"
+          [class.sorted]="isColumnSorted(column)">
+          <div class="column-header">
+            <span class="column-title">{{ column.title }}</span>
+            <div class="column-actions">
+              <span class="sort-indicator" *ngIf="column.sortable !== false">
+                <i
+                  *ngIf="getColumnSortDirection(column) === 'asc'"
+                  nz-icon
+                  nzType="caret-up"
+                  nzTheme="fill"
+                  class="sort-icon sort-asc"></i>
+                <i
+                  *ngIf="getColumnSortDirection(column) === 'desc'"
+                  nz-icon
+                  nzType="caret-down"
+                  nzTheme="fill"
+                  class="sort-icon sort-desc"></i>
+                <i
+                  *ngIf="!getColumnSortDirection(column)"
+                  nz-icon
+                  nzType="swap"
+                  class="sort-icon sort-none"></i>
+                <span
+                  *ngIf="config.multiSort && isColumnSorted(column) && currentSortState.length > 1"
+                  class="sort-priority">
+                  {{ (getColumnSortPriority(column) ?? 0) + 1 }}
+                </span>
+              </span>
+
+              <!-- Filter Button -->
+              <span
+                *ngIf="column.filterable !== false"
+                nz-dropdown
+                [nzTrigger]="'click'"
+                [nzClickHide]="false"
+                [nzDropdownMenu]="filterMenu">
+                <i
+                  nz-icon
+                  nzType="filter"
+                  nzTheme="fill"
+                  [class.filter-icon-active]="isColumnFiltered(column)"
+                  class="filter-icon"></i>
+              </span>
+
+              <nz-dropdown-menu #filterMenu="nzDropdownMenu">
+                <div class="filter-dropdown" nz-menu (click)="$event.stopPropagation()">
+                  <div class="filter-input-container">
+                    <input
+                      nz-input
+                      [(ngModel)]="filterInputValues[column.key]"
+                      [placeholder]="'Filter ' + column.title"
+                      (keyup.enter)="applyColumnFilter(column, filterInputValues[column.key], 'contains')"
+                      class="filter-input" />
+                  </div>
+                  <div class="filter-actions">
+                    <button
+                      nz-button
+                      nzType="primary"
+                      nzSize="small"
+                      (click)="applyColumnFilter(column, filterInputValues[column.key], 'contains')">
+                      Apply
+                    </button>
+                    <button
+                      nz-button
+                      nzSize="small"
+                      (click)="clearColumnFilter(column); filterInputValues[column.key] = ''">
+                      Clear
+                    </button>
+                  </div>
+                </div>
+              </nz-dropdown-menu>
+            </div>
+          </div>
+
+          <!-- Column Resize Handle -->
+          <div
+            *ngIf="config.columnResizing && column.resizable !== false"
+            class="column-resize-handle"
+            (mousedown)="onResizeStart(column, $event)">
+          </div>
+        </th>
+
+        <!-- Row Actions Column -->
+        <th *ngIf="config.showRowActions" nzWidth="120px" nzAlign="center">Actions</th>
+      </tr>
+    </thead>
+
+    <!-- Table Body -->
+    <tbody>
+      <tr
+        *ngFor="let row of displayData; let i = index; trackBy: trackByIndex"
+        [ngClass]="getRowClass(row, i)"
+        (click)="onRowClick(row, i)"
+        (dblclick)="onRowDoubleClick(row, i)"
+        [class.hoverable]="config.hoverable"
+        [class.striped]="config.striped && i % 2 === 1"
+        [class.selected-row]="isRowSelected(row)">
+
+        <!-- Selection Column -->
+        <td
+          *ngIf="config.selectionMode !== SelectionMode.NONE"
+          nzAlign="center"
+          (click)="$event.stopPropagation()">
+          <!-- Checkbox for multiple selection -->
+          <label
+            *ngIf="config.selectionMode === SelectionMode.MULTIPLE"
+            nz-checkbox
+            [ngModel]="isRowSelected(row)"
+            (ngModelChange)="toggleRowSelection(row, $event)">
+          </label>
+          <!-- Radio button for single selection -->
+          <label
+            *ngIf="config.selectionMode === SelectionMode.SINGLE"
+            nz-radio
+            [ngModel]="isRowSelected(row)"
+            (ngModelChange)="toggleRowSelection(row, $event)">
+          </label>
+        </td>
+
+        <!-- Row Index -->
+        <td *ngIf="config.showRowIndex" nzAlign="center">
+          {{ i + 1 }}
+        </td>
+
+        <!-- Data Cells -->
+        <td
+          *ngFor="let column of visibleColumns; trackBy: trackByIndex"
+          [nzAlign]="getColumnAlign(column)"
+          [nzEllipsis]="column.ellipsis"
+          [nzLeft]="column.pinned === 'left'"
+          [nzRight]="column.pinned === 'right'"
+          [ngClass]="column.cellClass || ''">
+          {{ getCellValue(row, column) }}
+        </td>
+
+        <!-- Row Actions -->
+        <td *ngIf="config.showRowActions" nzAlign="center">
+          <ng-content select="[rowActions]"></ng-content>
+        </td>
+      </tr>
+    </tbody>
+  </nz-table>
+
+  <!-- Custom Loading Template -->
+  <ng-template #loadingTemplate>
+    <div class="loading-container">
+      <nz-spin nzSimple [nzSize]="'large'"></nz-spin>
+      <p>{{ config.loadingText || 'Loading...' }}</p>
+    </div>
+  </ng-template>
+
+  <!-- Custom Empty Template -->
+  <ng-template #emptyTemplate>
+    <nz-empty
+      [nzNotFoundContent]="config.emptyMessage || 'No data available'"
+      nzNotFoundImage="simple">
+    </nz-empty>
+  </ng-template>
+
+  <!-- Total Records Template -->
+  <ng-template #totalTemplate let-total>
+    Total {{ total }} records
+  </ng-template>
+</div>

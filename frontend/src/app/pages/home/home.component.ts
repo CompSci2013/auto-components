@@ -1,7 +1,17 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { Observable } from 'rxjs';
 import { VehicleService, Stats } from '../../services/vehicle.service';
-import { FilterConfig, FilterFieldType, PickerConfig, PickerSelectionMode } from 'auto-components';
+import {
+  FilterConfig,
+  FilterFieldType,
+  PickerConfig,
+  PickerSelectionMode,
+  ColumnConfig,
+  TableConfig,
+  ColumnDataType,
+  ColumnAlignment,
+  SelectionMode
+} from 'auto-components';
 
 @Component({
   selector: 'app-home',
@@ -190,5 +200,130 @@ export class HomeComponent {
     });
 
     return grouped;
+  }
+
+  // ============================================================================
+  // DATATABLE DEMO
+  // ============================================================================
+
+  // DataTable column configuration
+  tableColumns: ColumnConfig[] = [
+    {
+      key: 'make',
+      title: 'Make',
+      dataType: ColumnDataType.TEXT,
+      width: '150px',
+      sortable: true,
+      filterable: true
+    },
+    {
+      key: 'model',
+      title: 'Model',
+      dataType: ColumnDataType.TEXT,
+      width: '150px',
+      sortable: true,
+      filterable: true
+    },
+    {
+      key: 'year',
+      title: 'Year',
+      dataType: ColumnDataType.NUMBER,
+      width: '100px',
+      align: ColumnAlignment.CENTER,
+      sortable: true,
+      filterable: true
+    },
+    {
+      key: 'price',
+      title: 'Price',
+      dataType: ColumnDataType.NUMBER,
+      width: '120px',
+      align: ColumnAlignment.RIGHT,
+      sortable: true,
+      filterable: true,
+      cellRenderer: (value: number) => `$${value.toLocaleString()}`
+    },
+    {
+      key: 'mileage',
+      title: 'Mileage',
+      dataType: ColumnDataType.NUMBER,
+      width: '120px',
+      align: ColumnAlignment.RIGHT,
+      sortable: true,
+      filterable: true,
+      cellRenderer: (value: number) => `${value.toLocaleString()} mi`
+    },
+    {
+      key: 'status',
+      title: 'Status',
+      dataType: ColumnDataType.TEXT,
+      width: '120px',
+      align: ColumnAlignment.CENTER,
+      sortable: true,
+      filterable: true
+    }
+  ];
+
+  // DataTable configuration
+  tableConfig: TableConfig = {
+    title: 'Vehicle Inventory',
+    showTitle: true,
+    showSearch: true,
+    showColumnManager: true,
+    showExport: true,
+    pagination: true,
+    pageSize: 10,
+    pageSizeOptions: [5, 10, 20, 50],
+    bordered: true,
+    hoverable: true,
+    striped: false,
+    size: 'default',
+    multiSort: true, // Enable multi-column sorting with Shift+Click
+    frontendSorting: true, // Enable frontend sorting
+    selectionMode: SelectionMode.MULTIPLE, // Enable row selection
+    onRowClick: (row: any, index: number) => this.onTableRowClick(row, index)
+  };
+
+  // Sample vehicle data
+  tableData = [
+    { make: 'Toyota', model: 'Camry', year: 2022, price: 28500, mileage: 15000, status: 'Available' },
+    { make: 'Honda', model: 'Civic', year: 2023, price: 26000, mileage: 8000, status: 'Available' },
+    { make: 'Ford', model: 'F-150', year: 2021, price: 42000, mileage: 32000, status: 'Sold' },
+    { make: 'Chevrolet', model: 'Silverado', year: 2022, price: 45000, mileage: 25000, status: 'Available' },
+    { make: 'Toyota', model: 'RAV4', year: 2023, price: 32000, mileage: 5000, status: 'Available' },
+    { make: 'Honda', model: 'Accord', year: 2021, price: 27500, mileage: 28000, status: 'Available' },
+    { make: 'Nissan', model: 'Altima', year: 2022, price: 25500, mileage: 18000, status: 'Pending' },
+    { make: 'Ford', model: 'Mustang', year: 2023, price: 38000, mileage: 2000, status: 'Available' },
+    { make: 'Chevrolet', model: 'Malibu', year: 2021, price: 24000, mileage: 35000, status: 'Sold' },
+    { make: 'Toyota', model: 'Corolla', year: 2022, price: 23500, mileage: 12000, status: 'Available' },
+    { make: 'Honda', model: 'CR-V', year: 2023, price: 34000, mileage: 7000, status: 'Available' },
+    { make: 'Nissan', model: 'Rogue', year: 2021, price: 29000, mileage: 30000, status: 'Available' },
+    { make: 'Ford', model: 'Explorer', year: 2022, price: 41000, mileage: 20000, status: 'Available' },
+    { make: 'Chevrolet', model: 'Equinox', year: 2023, price: 31000, mileage: 4000, status: 'Available' },
+    { make: 'Toyota', model: 'Highlander', year: 2021, price: 39500, mileage: 28000, status: 'Sold' }
+  ];
+
+  onTableRowClick(row: any, index: number): void {
+    console.log('Row clicked:', row, 'at index:', index);
+  }
+
+  onTableSortChange(sortState: any[]): void {
+    console.log('Sort state changed:', sortState);
+  }
+
+  onTableFilterChange(filterState: any[]): void {
+    console.log('Filter state changed:', filterState);
+  }
+
+  onTablePageChange(page: number): void {
+    console.log('Page changed:', page);
+  }
+
+  onTablePageSizeChange(pageSize: number): void {
+    console.log('Page size changed:', pageSize);
+  }
+
+  onTableSelectionChange(selectedRows: any[]): void {
+    console.log('Selected rows:', selectedRows);
   }
 }

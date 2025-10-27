@@ -119,4 +119,62 @@
       </nz-row>
     </nz-card>
   </div>
+
+  <div class="demo-section" style="margin-top: 24px;">
+    <nz-card nzTitle="DataTable Component Demo">
+      <p style="margin-bottom: 16px;">
+        Below is a live demo of the <strong>DataTableComponent</strong> - an advanced data table with sorting, filtering,
+        and column management. This demo shows basic data rendering with pagination. Click rows to see console output.
+      </p>
+
+      <ac-data-table
+        [data]="tableData"
+        [columns]="tableColumns"
+        [config]="tableConfig"
+        (sortChange)="onTableSortChange($event)"
+        (filterChange)="onTableFilterChange($event)"
+        (pageChange)="onTablePageChange($event)"
+        (pageSizeChange)="onTablePageSizeChange($event)"
+        (selectionChange)="onTableSelectionChange($event)">
+      </ac-data-table>
+
+      <div style="margin-top: 16px; background: #f5f5f5; padding: 16px; border-radius: 4px;">
+        <h4>Features Demonstrated:</h4>
+        <ul style="margin: 0;">
+          <li><strong>Basic Data Rendering:</strong> 15 vehicle records with 6 columns</li>
+          <li><strong>Custom Cell Renderers:</strong> Price and mileage formatted with locale-specific formatting</li>
+          <li><strong>Column Configuration:</strong> Data types, alignment, widths</li>
+          <li><strong>Pagination:</strong> 10 items per page (configurable: 5, 10, 20, 50)</li>
+          <li><strong>Table Header:</strong> Title, search, column manager, export buttons</li>
+          <li><strong>Row Hover:</strong> Hover effects on rows</li>
+          <li><strong>Sorting:</strong> Click column headers to sort. Shift+Click for multi-column sorting!</li>
+          <li><strong>Filtering:</strong> Click filter icon in column header to filter data</li>
+          <li><strong>Row Selection:</strong> Checkbox column for multi-row selection. Select all / deselect all!</li>
+          <li><strong>Column Management:</strong> Show/hide columns, reorder with up/down arrows, resize by dragging edges!</li>
+        </ul>
+
+        <h4 style="margin-top: 16px;">How to Use:</h4>
+        <ul style="margin: 0;">
+          <li><strong>Sorting:</strong> Click any column header to sort ascending → descending → clear</li>
+          <li><strong>Multi-Sort:</strong> Hold Shift and click multiple column headers (priority badges shown)</li>
+          <li><strong>Filtering:</strong> Click the filter icon (funnel) in any column header, enter text, and click Apply</li>
+          <li><strong>Pagination:</strong> Use the controls at the bottom to navigate pages or change page size</li>
+          <li><strong>Row Selection:</strong> Click checkboxes to select individual rows, or use header checkbox to select/deselect all</li>
+          <li><strong>Column Management:</strong> Click the settings icon to show/hide columns, use up/down arrows to reorder</li>
+          <li><strong>Column Resizing:</strong> Hover over column borders and drag to resize (look for the col-resize cursor)</li>
+          <li><strong>Reset:</strong> Use the Reset button in column manager to restore original configuration</li>
+          <li><strong>Combine All:</strong> Filter data, sort results, select specific rows, customize columns, then paginate!</li>
+          <li>Check browser console to see all state changes (sort, filter, pagination, selection)</li>
+        </ul>
+
+        <h4 style="margin-top: 16px;">Coming Soon:</h4>
+        <ul style="margin: 0; color: #666;">
+          <li>Advanced filter operators (equals, contains, greater than, etc.)</li>
+          <li>Global search functionality</li>
+          <li>CSV/Excel export</li>
+          <li>State persistence (save column config to localStorage)</li>
+        </ul>
+      </div>
+    </nz-card>
+  </div>
 </div>
